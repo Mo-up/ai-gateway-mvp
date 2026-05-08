@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem -Name -File \"D:\\\\project\\\\tokenMVP\" | Where-Object { $_ -match '\\\\.\\(yml|xml|md\\)$|^Dockerfile$|^docker-compose' } | Sort-Object)",
+      "PowerShell(Get-Item *)",
+      "PowerShell(Get-Command *)",
+      "PowerShell($url = \"https://github.com/tporadowski/redis/releases/download/v5.0.14.1/Redis-x64-5.0.14.1.zip\"; $dest = \"$env:TEMP\\\\redis-windows.zip\"; Invoke-WebRequest -Uri $url -OutFile $dest -UseBasicParsing; Write-Host \"Downloaded to $dest\")",
+      "PowerShell(Test-Path *)",
+      "PowerShell(Start-Process -FilePath \"C:\\\\Redis\\\\redis-server.exe\" -ArgumentList \"C:\\\\Redis\\\\redis.windows.conf\" -WindowStyle Hidden; Start-Sleep 2; $result = & \"C:\\\\Redis\\\\redis-cli.exe\" ping; Write-Host \"Redis ping: $result\")",
+      "PowerShell(Start-Service *)",
+      "PowerShell(& \"C:\\\\Redis\\\\redis-cli.exe\" ping)",
+      "PowerShell($conn = New-Object System.Net.Sockets.TcpClient; try { $conn.Connect\\(\"127.0.0.1\", 3306\\); Write-Host \"MySQL port 3306 is accessible\"; $conn.Close\\(\\) } catch { Write-Host \"Cannot connect to MySQL: $_\" })",
+      "PowerShell(cmd /c \"cd /d D:\\\\project\\\\aigateway-frontend && npm create vite@latest . -- --template react-ts 2>&1\")",
+      "PowerShell(cmd /c \"cd /d D:\\\\project\\\\aigateway-frontend && npm install 2>&1\")",
+      "PowerShell(cmd /c \"cd /d D:\\\\project\\\\aigateway-frontend && npm install react-router-dom zustand axios recharts react-hook-form zod @hookform/resolvers lucide-react clsx tailwind-merge 2>&1\")",
+      "PowerShell(cmd /c \"cd /d D:\\\\project\\\\aigateway-frontend && npm install tailwindcss @tailwindcss/vite 2>&1\")"
+    ]
+  }
+}

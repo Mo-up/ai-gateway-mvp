@@ -1,0 +1,334 @@
+你是一名资深Java架构师、安全工程师、SaaS后端工程师。
+
+请生成一个可以直接运行的“小而完整”的 MVP 项目骨架。
+
+目标不是企业级大系统，而是独立开发者可启动的第一版产品。
+
+必须优先：
+先能跑起来
+再保证安全基础
+避免过度工程化
+
+====================================
+项目目标
+====================================
+
+实现一个 AI API Gateway MVP：
+
+功能：
+
+1 用户注册登录
+2 API Key管理
+3 OpenAI-compatible 中转接口
+4 token计费扣费
+5 用量日志
+6 基础后台接口
+
+必须能本地启动运行。
+
+------------------------------------
+技术栈
+------------------------------------
+
+使用：
+
+Java 21
+Spring Boot 3.x
+Spring Security
+Spring Data JPA
+Spring Web
+MySQL 8
+Redis
+Flyway
+JWT
+Bucket4j
+Maven
+Docker Compose
+
+只做单体应用（不要微服务）。
+
+------------------------------------
+项目结构
+------------------------------------
+
+包结构：
+
+com.example.aigateway
+
+modules:
+
+auth
+security
+gateway
+billing
+provider
+user
+usage
+apikey
+admin
+common
+
+严格三层：
+
+controller
+service
+repository
+
+------------------------------------
+必须实现功能（MVP最小闭环）
+------------------------------------
+
+A 用户系统
+
+接口：
+
+POST /auth/register
+POST /auth/login
+POST /auth/refresh
+
+实现：
+
+- BCrypt密码加密
+- JWT登录
+- refresh token
+- 登录失败锁定机制
+
+规则：
+
+连续失败5次
+锁15分钟
+
+------------------------------------
+
+B 登录安全加固（必须实现）
+
+实现：
+
+1 登录审计日志
+
+2 单设备会话控制（MVP版）
+
+新登录可选择踢掉旧session
+
+3 防暴力破解：
+
+IP + 账号限流
+
+登录接口：
+
+5次/分钟
+
+4 简单邮箱验证码接口骨架（可 mock）
+
+POST /auth/send-code
+
+预留邮箱验证能力
+
+------------------------------------
+
+C API Key 安全
+
+实现：
+
+创建key：
+
+POST /api-keys
+
+要求：
+
+- 只展示一次明文key
+- 数据库存hash
+- key前缀展示
+- 支持吊销
+
+实现 key 鉴权过滤器。
+
+------------------------------------
+
+D OpenAI兼容接口
+
+POST /v1/chat/completions
+
+流程：
+
+api key auth
+余额检查
+调用 mock provider
+计费
+扣费
+记录 usage
+
+返回 OpenAI 风格 json。
+
+------------------------------------
+
+E Billing
+
+按token计费：
+
+cost=
+promptTokens * sell_price_input
++
+completionTokens * sell_price_output
+
+必须事务扣费。
+
+------------------------------------
+
+F 限流
+
+实现：
+
+API调用：
+
+60 req/min per key
+
+登录：
+
+5 req/min
+
+使用：
+
+Redis + Bucket4j
+
+------------------------------------
+
+G 风控基础（必须有）
+
+实现：
+
+risk_events
+
+记录：
+
+- 登录异常
+- 高频调用
+- 余额异常
+
+如果单用户一分钟调用异常：
+
+写风控日志。
+
+------------------------------------
+数据库
+------------------------------------
+
+生成 Flyway migration。
+
+MySQL使用本地部署的，表已经建好了  端口是3306  账号名root  密码 990909 库名ai_gateway
+
+表名为：
+
+users
+user_sessions
+login_audit_log
+api_keys
+model_pricing
+usage_record
+recharge_order
+balance_ledger
+risk_events
+
+
+
+------------------------------------
+默认初始化数据
+------------------------------------
+
+启动插入：
+
+测试用户：
+
+test@example.com
+
+密码：
+123456
+
+余额：
+100
+
+测试 API key
+
+默认模型价格
+
+------------------------------------
+Mock Provider
+------------------------------------
+
+实现：
+
+MockOpenAIProvider
+
+固定返回：
+
+completion内容
+token usage
+
+确保无需真实上游就能跑通。
+
+------------------------------------
+管理后台接口
+------------------------------------
+
+生成：
+
+GET /admin/users
+GET /admin/usages
+GET /admin/profit
+
+简单 REST 即可。
+
+不要复杂前端。
+
+------------------------------------
+必须生成文件
+------------------------------------
+
+输出：
+
+1 项目目录树
+2 pom.xml
+3 所有代码
+4 Flyway migration
+5 SecurityConfig
+6 JWT Filter
+7 Dockerfile
+8 docker-compose.yml
+9 application.yml
+10 README
+
+------------------------------------
+安全编码要求
+------------------------------------
+
+必须：
+
+- BCrypt
+- JWT签名密钥配置化
+- API key只存hash
+- 参数校验 validation
+- 全局异常处理
+- 不返回敏感字段
+- SQL 注入依赖 JPA防护
+- 统一响应结构
+
+------------------------------------
+重要约束（必须遵守）
+------------------------------------
+
+
+1 不要生成微服务
+
+2 不要过度设计
+
+3 优先可运行MVP骨架
+
+4 所有类必须完整代码，不要伪代码
+
+5 如果内容过长，分批继续输出，不要省略
+
+6 输出必须是能直接在 IDE 打开运行的项目
+
+7 优先做小而完整，不要做成企业架构
+
+现在开始生成完整项目。

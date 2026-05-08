@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(cmd /c \"cd /d D:\\\\project\\\\aigateway-frontend && npm run dev\")",
+      "PowerShell(docker-compose *)",
+      "PowerShell(docker compose up *)",
+      "PowerShell(Start-Service *)",
+      "PowerShell(Get-Command *)",
+      "PowerShell(Get-Process *)",
+      "PowerShell(mysql *)",
+      "PowerShell(java *)",
+      "PowerShell(./mvnw spring-boot:run 2>&1)",
+      "PowerShell(.\\\\mvnw.cmd spring-boot:run 2>&1)",
+      "PowerShell(& \"D:\\\\project\\\\tokenMVP\\\\mvnw.cmd\" spring-boot:run 2>&1)",
+      "PowerShell(& \"C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe\" -u root -p\"990909\" -e \"SHOW DATABASES;\" 2>&1)",
+      "PowerShell(& \"C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe\" -u root -p\"990909\" -e \"SHOW COLUMNS FROM ai_gateway.api_keys;\" 2>&1 | Select-Object -SkipLast 1)",
+      "PowerShell(Get-ChildItem -Path \"D:\\\\project\\\\aigateway-frontend\\\\src\\\\pages\" -Recurse -File | ForEach-Object { $_.FullName.Replace\\(\"D:\\\\project\\\\aigateway-frontend\\\\\", \"\"\\) })",
+      "PowerShell(Get-ChildItem -Path \"D:\\\\project\\\\aigateway-frontend\\\\src\\\\components\" -Recurse -File | ForEach-Object { $_.FullName.Replace\\(\"D:\\\\project\\\\aigateway-frontend\\\\\", \"\"\\) })",
+      "PowerShell(Get-ChildItem -Path \"D:\\\\project\\\\aigateway-frontend\\\\src\" -Recurse -File | ForEach-Object { $_.FullName.Replace\\(\"D:\\\\project\\\\aigateway-frontend\\\\\", \"\"\\) })",
+      "PowerShell(Get-NetTCPConnection *)",
+      "PowerShell(& \"C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe\" -u root -p\"990909\" -e \"SELECT id, email, role, balance FROM ai_gateway.users;\" 2>&1 | Select-Object -SkipLast 1)",
+      "PowerShell(& \"C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe\" -u root -p\"990909\" -e \"UPDATE ai_gateway.users SET role = 'TRIAL', balance = '2.000000' WHERE role = 'USER';\" 2>&1 | Select-Object -SkipLast 1)",
+      "PowerShell($body = @{email=\"test@example.com\"; password=\"123456\"} | ConvertTo-Json; $response = Invoke-WebRequest -Uri \"http://localhost:8080/auth/login\" -Method POST -ContentType \"application/json\" -Body $body -UseBasicParsing; $response.Content)",
+      "PowerShell(winget install *)",
+      "PowerShell(git *)",
+      "PowerShell(git config *)"
+    ]
+  }
+}
